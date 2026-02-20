@@ -1,0 +1,20 @@
+from fastapi import FastAPI, UploadFile, File
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.get("/")
+def home():
+    return {"message": "Backend is running"}
+
+@app.post("/detect")
+async def detect(file: UploadFile = File(...)):
+    content = await file.read()
+    return {"prediction": "Fake"}
